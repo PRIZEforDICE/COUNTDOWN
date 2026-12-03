@@ -85,7 +85,7 @@ declare global {
   }
 }
 
-const FALLBACK_LAUNCH_ISO = '2026-12-17T00:00:00+07:00';
+const FALLBACK_LAUNCH_ISO = '2026-12-05T18:00:00+07:00';
 
 function getLaunchTimestamp(): number {
   const configured = window.__PRIZE_CONFIG__?.launchDate;
