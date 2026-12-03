@@ -1,0 +1,6 @@
+{
+  "name": "Aether Dice — New Website Pre-Launch",
+  "description": "Minimalist translucent glass dice pre-launch experience with classic digital countdown and early beta access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

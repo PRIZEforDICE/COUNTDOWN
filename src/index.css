@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #07070d;
+    --accent-blue: #3b4d8f;
+    --accent-purple: #6b4e8a;
+    --accent-crimson: #8c3b52;
+  }
+
+  html,
+  body {
+    background-color: #07070d;
+    color: #f4f4f8;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display-condensed {
+  font-family: 'Barlow Condensed', 'Noto Sans Thai', sans-serif;
+}
+
+.font-digital-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
