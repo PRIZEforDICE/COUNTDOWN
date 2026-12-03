@@ -1,3 +1,4 @@
+import { execFileSync } from 'child_process';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -9,11 +10,15 @@ const __dirname = path.dirname(__filename);
 const distDir = path.join(__dirname, 'dist');
 const indexFile = path.join(distDir, 'index.html');
 
-// Ensure dist/ exists even if Hostinger Express preset skips "npm run build"
+// Synchronous build fallback (no top-level await, compatible with lsnode.js require())
 if (!fs.existsSync(indexFile)) {
-  console.log('dist/index.html not found — building production bundle...');
-  const { build } = await import('vite');
-  await build();
+  const viteBin = path.join(__dirname, 'node_modules', 'vite', 'bin', 'vite.js');
+  if (fs.existsSync(viteBin)) {
+    execFileSync(process.execPath, [viteBin, 'build'], {
+      cwd: __dirname,
+      stdio: 'inherit',
+    });
+  }
 }
 
 const app = express();
