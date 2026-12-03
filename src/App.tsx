@@ -48,22 +48,22 @@ const BRAND_MARKS: Array<{
 }> = [
   {
     id: 'black',
-    src: '/assets/aistudio/PRIZEBLACK_c433df6e.png',
+    src: './assets/aistudio/PRIZEBLACK_c433df6e.png',
     alt: 'PRIZE',
   },
   {
     id: 'blue',
-    src: '/assets/aistudio/DICEBLUE_fa3c7675.png',
+    src: './assets/aistudio/DICEBLUE_fa3c7675.png',
     alt: 'DICE BLUE',
   },
   {
     id: 'purple',
-    src: '/assets/aistudio/DICEPURPLE_1fa45834.png',
+    src: './assets/aistudio/DICEPURPLE_1fa45834.png',
     alt: 'DICE PURPLE',
   },
   {
     id: 'red',
-    src: '/assets/aistudio/DICERED_41e8cdc1.png',
+    src: './assets/aistudio/DICERED_41e8cdc1.png',
     alt: 'DICE RED',
   },
 ];
@@ -297,7 +297,7 @@ export default function App() {
             className="flex justify-center w-full"
           >
             <img
-              src="/assets/aistudio/WEBSITEWT-Photoroom_3e750556.png"
+              src="./assets/aistudio/WEBSITEWT-Photoroom_3e750556.png"
               alt="PRIZE FOR DICE | WEBSITE"
               referrerPolicy="no-referrer"
               className="max-w-[76vw] sm:max-w-md h-auto max-h-12 sm:max-h-16 md:max-h-20 w-auto object-contain select-none drop-shadow-[0_4px_24px_rgba(255,255,255,0.12)]"

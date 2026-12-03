@@ -77,24 +77,25 @@ interface TimeRemaining {
   seconds: number;
 }
 
-const STORAGE_KEY = 'aether_dice_launch_target_v1';
-const DEFAULT_OFFSET_MS = ((14 * 24 + 8) * 60 + 42) * 60 * 1000 + 27 * 1000;
+declare global {
+  interface Window {
+    __PRIZE_CONFIG__?: {
+      launchDate?: string;
+    };
+  }
+}
+
+const FALLBACK_LAUNCH_ISO = '2026-12-17T00:00:00+07:00';
 
 function getLaunchTimestamp(): number {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = Number(saved);
-      if (Number.isFinite(parsed) && parsed > Date.now() + 60 * 1000) {
-        return parsed;
-      }
+  const configured = window.__PRIZE_CONFIG__?.launchDate;
+  if (configured) {
+    const parsed = Date.parse(configured);
+    if (Number.isFinite(parsed)) {
+      return parsed;
     }
-    const target = Date.now() + DEFAULT_OFFSET_MS;
-    window.localStorage.setItem(STORAGE_KEY, String(target));
-    return target;
-  } catch {
-    return Date.now() + DEFAULT_OFFSET_MS;
   }
+  return Date.parse(FALLBACK_LAUNCH_ISO);
 }
 
 function computeRemaining(targetTs: number): TimeRemaining {
